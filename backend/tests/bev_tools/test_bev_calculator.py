@@ -37,7 +37,7 @@ def gal(menu, qty, unit=None):
 
 def test_constants_match_contract():
     """Covers: AC-1 (right). Contract constants and result type."""
-    assert BEV_ITEMS == ("gallons", "cambros", "cups", "supplies", "everything")
+    assert BEV_ITEMS == ("gallons", "cambros", "cups", "supplies", "everything", "drip_trays")
     assert BEV_STATUSES == ("ok", "need_info", "not_on_menu", "invalid")
 
 
@@ -488,6 +488,7 @@ def test_ac2_cambro_lines_do_not_depend_on_guests(catalog, pair_lines, guests):
 
 
 def test_ac2_every_item_but_gallons_is_covered():
-    """Covers: AC-2 (right). The agreement cases exercise every BEV_ITEMS entry except gallons."""
+    """Covers: AC-2 (right). The agreement cases exercise every BEV_ITEMS entry except gallons and drip_trays
+    (drip_trays, spec 049, has no pull-sheet filter; it is covered in tests/drip_tray_wiring)."""
     used = {c[1] for c in AGREEMENT_CASES}
-    assert used == set(BEV_ITEMS) - {"gallons"}
+    assert used == set(BEV_ITEMS) - {"gallons", "drip_trays"}

@@ -105,9 +105,10 @@ def test_planner_bev_tool_schema_properties():
 
 
 def test_planner_bev_tool_item_enum_exact():
-    """Covers: AC-1 (right), EC-1b. item enum is exactly gallons, cambros, cups, everything (no supplies)."""
+    """Covers: AC-1 (right), EC-1b; spec 049 3.3. item enum is exactly gallons, cambros, cups, everything,
+    drip_trays (no supplies)."""
     enum = _item_enum(PLANNER_BEV_TOOL)
-    assert list(enum) == ["gallons", "cambros", "cups", "everything"]
+    assert list(enum) == ["gallons", "cambros", "cups", "everything", "drip_trays"]
     assert "supplies" not in enum
 
 

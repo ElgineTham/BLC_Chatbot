@@ -6,7 +6,12 @@ import math
 from collections.abc import Mapping
 
 from blc.tools.bev_tools.catalog import Catalog
-from blc.tools.bev_tools.calculator import BevResult, calculate_bev_item, invalid_result
+from blc.tools.bev_tools.calculator import (
+    DRIP_TRAYS_ITEM,
+    BevResult,
+    calculate_bev_item,
+    invalid_result,
+)
 from blc.tools.bev_tools.drinks import BevInputError, DrinkRequest
 
 NAME_KEYS: tuple[str, ...] = ("menu", "name", "menu_name", "drink")
@@ -126,6 +131,19 @@ def _requests(args: Mapping[str, object]) -> tuple[DrinkRequest, ...]:
     )
 
 
+def _item_name(item: str) -> str:
+    """"drip trays" and "Drip_Trays" are read as "drip_trays"."""
+    text = "_".join(item.strip().casefold().split())
+    return DRIP_TRAYS_ITEM if text == DRIP_TRAYS_ITEM else item
+
+
+def read_drink_args(
+    args: Mapping[str, object],
+) -> tuple[tuple[DrinkRequest, ...], int | None]:
+    """The drinks and guests of a raw argument dict; raises BevInputError if they are bad."""
+    return _requests(args), _guests(args.get("guests"))
+
+
 def run_bev_tool(args: Mapping[str, object], catalog: Catalog | None = None) -> BevResult:
     """Run the tool on a raw argument dict; a bad argument gives status "invalid"."""
     try:
@@ -134,6 +152,7 @@ def run_bev_tool(args: Mapping[str, object], catalog: Catalog | None = None) -> 
         item = args.get("item")
         if not isinstance(item, str):
             raise BevInputError("item is required")
+        item = _item_name(item)
         drinks = _requests(args)
         guests = _guests(args.get("guests"))
     except BevInputError as error:

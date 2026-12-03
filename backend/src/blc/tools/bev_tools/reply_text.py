@@ -11,6 +11,7 @@ from blc.tools.bev_tools.pull_line import PullLine
 
 NOT_ON_MENU_PHRASE = "not on the beverage menu"
 GUEST_NOTE = "Cup counts need the number of guests."
+DRIP_TRAY_NOTE = "Drip tray counts need the gallons of each drink, or the number of guests."
 ASK_GALLONS_OR_GUESTS = "How many gallons of each drink, or how many guests?"
 ASK_ANYTHING = "Which drinks and how many gallons of each, or how many guests?"
 ASK_DRINK = "Which drink"
@@ -93,6 +94,7 @@ def ok_text(
     guest_note: bool,
     drink_names: Sequence[str] = (),
     cups_each: int | None = None,
+    drip_note: bool = False,
 ) -> str:
     rows: list[str] = []
     if drinks:
@@ -112,6 +114,8 @@ def ok_text(
     rows.extend(_line_sentence(line) for line in lines)
     if guest_note:
         rows.append(GUEST_NOTE)
+    if drip_note:
+        rows.append(DRIP_TRAY_NOTE)
     return "\n".join(rows)
 
 

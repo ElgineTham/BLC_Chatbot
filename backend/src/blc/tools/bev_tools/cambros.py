@@ -22,6 +22,14 @@ def _cambros_for(by_size: list[Cambro], amount: Fraction) -> list[Cambro]:
     return used
 
 
+def cambro_count(catalog: Catalog, amount: Fraction, item: str) -> int:
+    """Number of cambros pulled for one drink; 0 for drinks sold by the each."""
+    if catalog._items[item].unit != GALLON:
+        return 0
+    by_size = sorted(catalog._cambros, key=lambda c: c.gallons, reverse=True)
+    return len(_cambros_for(by_size, amount))
+
+
 def cambro_lines(
     catalog: Catalog, ordered: dict[str, Fraction], order: list[str]
 ) -> list[PullLine]:

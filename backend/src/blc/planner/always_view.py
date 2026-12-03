@@ -29,7 +29,13 @@ PLANNER_ALWAYS_DESCRIPTION = (
     '"Black linens for 41 tables?" -> {"about": "tables", "tables": 41}; '
     '"White linens for 53 tables?" -> {"about": "tables", "white_tables": 53}; '
     '"How many black napkins should I pull?" -> {"about": "drip_trays"}; '
-    '"Always items for 37 drip trays?" -> {"about": "both", "drip_trays": 37}.'
+    '"Always items for 37 drip trays?" -> {"about": "both", "drip_trays": 37}; '
+    '"Black napkins for 62 gallons of lemonade?" -> {"about": "drip_trays", "drinks": ["lemonade"], "gallons": [62]}. '
+    "Black napkins are one per drip tray. When black napkins or the Always box are asked for drinks "
+    "and no drip tray count is written, send drinks and gallons (or guests) and no drip_trays; the "
+    "tool works the drip trays out. Gallons are never drip trays, and guests are never drip trays: "
+    "drip_trays is only a number the user wrote as drip trays. A question that only asks how many "
+    "drip trays drinks need is calculate_bev_item with item drip_trays, not this tool."
 )
 PLANNER_ALWAYS_ABOUT_DESCRIPTION = (
     "First match wins: \"both\" if the question names the Always items, the Always box or a "
@@ -47,8 +53,25 @@ PLANNER_ALWAYS_WHITE_TABLES_DESCRIPTION = (
     "history; never guess 1 or 0."
 )
 PLANNER_ALWAYS_DRIP_TRAYS_DESCRIPTION = (
-    "The number of drip trays exactly as the user or BEO wrote it. Leave it out when it was "
-    "not given in the question or chat history; never guess 1 or 0."
+    "The number of drip trays exactly as the user or BEO wrote it, only when written as drip trays "
+    "(never gallons or guests). Leave it out when it was not given in the question or chat "
+    "history; never guess 1 or 0."
+)
+
+
+PLANNER_ALWAYS_DRINKS_DESCRIPTION = (
+    "Names of the drinks the user mentioned, as they said them. Send them, with gallons or guests, "
+    "when black napkins or the Always box are asked for drinks and no drip tray count was written; "
+    "the tool works out the drip trays. Leave this out when a drip tray count was written or no "
+    "drink was named."
+)
+PLANNER_ALWAYS_GALLONS_DESCRIPTION = (
+    "Gallons of the drinks, in the same order as drinks (Oatmilk is a count of pieces). These are "
+    "never drip trays. Use only amounts the user said; leave this out when none were given."
+)
+PLANNER_ALWAYS_GUESTS_DESCRIPTION = (
+    "Number of guests or people, for drinks with no gallons. Never a drip tray count. Leave this out "
+    "when no guest count was given."
 )
 
 
@@ -60,6 +83,15 @@ def _planner_schema() -> dict[str, Any]:
             "tables": {"type": "integer", "description": PLANNER_ALWAYS_TABLES_DESCRIPTION},
             "white_tables": {"type": "integer", "description": PLANNER_ALWAYS_WHITE_TABLES_DESCRIPTION},
             "drip_trays": {"type": "integer", "description": PLANNER_ALWAYS_DRIP_TRAYS_DESCRIPTION},
+            "drinks": {
+                "type": "array", "items": {"type": "string"},
+                "description": PLANNER_ALWAYS_DRINKS_DESCRIPTION,
+            },
+            "gallons": {
+                "type": "array", "items": {"type": "number"},
+                "description": PLANNER_ALWAYS_GALLONS_DESCRIPTION,
+            },
+            "guests": {"type": "integer", "description": PLANNER_ALWAYS_GUESTS_DESCRIPTION},
         },
         "required": ["about"],
     }

@@ -182,6 +182,9 @@ def test_plan_3_schema_matches_contract():
             "tables": {"type": "integer"},
             "white_tables": {"type": "integer"},
             "drip_trays": {"type": "integer"},
+            "drinks": {"type": "array", "items": {"type": "string"}},
+            "gallons": {"type": "array", "items": {"type": "number"}},
+            "guests": {"type": "integer"},
         },
         "required": ["about"],
     }

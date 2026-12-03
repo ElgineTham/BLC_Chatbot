@@ -132,7 +132,7 @@ def test_ec20_name_and_schema_unchanged():
     params = _params(PLANNER_BEV_TOOL)
     assert set(params["properties"]) == {"item", "drinks", "gallons", "guests"}
     assert params["required"] == ["item"]
-    assert list(_item_enum(PLANNER_BEV_TOOL)) == ["gallons", "cambros", "cups", "everything"]
+    assert list(_item_enum(PLANNER_BEV_TOOL)) == ["gallons", "cambros", "cups", "everything", "drip_trays"]
 
 
 def test_ec20_other_description_text_kept():

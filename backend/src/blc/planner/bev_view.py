@@ -9,20 +9,21 @@ from langchain_core.tools import BaseTool
 from blc.tools.bev_tools.tool import BEV_SCHEMA, BEV_TOOL_NAME, DRINKS_DESCRIPTION, GUESTS_DESCRIPTION
 
 NO_INVENTED_RULE = "Don't invent arguments or numbers that aren't there!"
-PLANNER_BEV_ITEMS: tuple[str, ...] = ("gallons", "cambros", "cups", "everything")
+PLANNER_BEV_ITEMS: tuple[str, ...] = ("gallons", "cambros", "cups", "everything", "drip_trays")
 PLANNER_BEV_DESCRIPTION = (
     "Calculates beverage amounts exactly from an amount the user gave: how many gallons of a "
-    "drink to make, which cambros, how many cups, or the full pull sheet for drinks with an "
+    "drink to make, which cambros, how many cups, how many drip trays (one per cambro), or the full pull sheet for drinks with an "
     "amount. How much of an ingredient a batch needs is scale_recipe's job, not this tool's. "
     + NO_INVENTED_RULE
     + " Example calls: "
     '{"item": "cambros", "drinks": ["brewed hot cider", "peach tea"], "gallons": [6, 4]} '
     'and {"item": "cups", "guests": 30} '
-    'and {"item": "everything", "drinks": ["iced water"], "gallons": [10]}.'
+    'and {"item": "everything", "drinks": ["iced water"], "gallons": [10]} '
+    'and {"item": "drip_trays", "drinks": ["decaf", "lemonade"], "gallons": [8, 5]}.'
 )
 PLANNER_ITEM_DESCRIPTION = (
     "What to work out. gallons: how many gallons of a drink to make. cambros: which cambros "
-    "or containers to use. cups: how many cups. everything: the full pull sheet for drinks "
+    "or containers to use. cups: how many cups. drip_trays: how many drip trays for drinks (one per cambro). everything: the full pull sheet for drinks "
     "with an amount. How much of an ingredient a batch needs is scale_recipe's job."
 )
 PLANNER_GALLONS_DESCRIPTION = (

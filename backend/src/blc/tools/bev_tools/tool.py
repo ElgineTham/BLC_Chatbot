@@ -10,7 +10,7 @@ ITEM_DESCRIPTION = (
     "What the user wants to know. gallons: how many gallons to make. cambros: which "
     "cambros or containers to use, or what to put or serve a drink in. cups: how many "
     "cups are needed. supplies: whether to bring a particular supply (sugar, creamer, "
-    "napkins and so on). everything: what to bring in general."
+    "napkins and so on). everything: what to bring in general. drip_trays: how many drip trays (one per cambro)."
 )
 DRINKS_DESCRIPTION = (
     "Names of the drinks the user mentioned, as they said them (case does not matter): "

@@ -39,7 +39,7 @@ def test_contract_constants():
     assert GALLON == "gallon"
     assert EACH == "each"
     assert GUESTS_PER_GALLON == 25
-    assert tuple(PER_VALUES) == ("event", "guest", "guest+extra", "item", "unit")
+    assert tuple(PER_VALUES) == ("event", "guest", "guest+extra", "item", "unit", "cambro")
     assert TICK == "✓"
     assert NOT_ON_MENU == "not on beverage menu"
     assert UNKNOWN_UNIT == "unknown unit"

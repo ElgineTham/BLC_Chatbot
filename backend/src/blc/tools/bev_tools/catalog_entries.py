@@ -7,7 +7,7 @@ from fractions import Fraction
 
 GALLON = "gallon"
 EACH = "each"
-PER_VALUES: tuple[str, ...] = ("event", "guest", "guest+extra", "item", "unit")
+PER_VALUES: tuple[str, ...] = ("event", "guest", "guest+extra", "item", "unit", "cambro")
 
 
 @dataclass(frozen=True)

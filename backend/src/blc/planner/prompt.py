@@ -11,11 +11,11 @@ How to decide, for each part of the question:
 - BOTH when the question has a TOOL part and a DOCS part: one call per part.
 
 The tools:
-- calculate_bev_item: gallons, cambros or cups for drinks, or item "everything" for the full beverage pull sheet with an amount.
+- calculate_bev_item: gallons, cambros, cups or drip trays for drinks (any "how many drip trays" question for drinks is item "drip_trays"), or item "everything" for the full beverage pull sheet with an amount.
 - scale_recipe: how to make a drink, or ingredient amounts for a batch, with or without an amount. "How much ... for N gallons of a drink" is scale_recipe, even when the ingredient is named only in another part or in the history; calculate_bev_item item "gallons" answers only "how many gallons to make".
 - calculate_food_item: spoons, forks, knives, small or large plates for a guest count; whether cocktail or dinner napkins are needed for a meal (breakfast, reception, lunch, dinner).
 - calculate_serving_utensils: which or how many serving utensils (tongs, serving spoons, spreaders, honey bears, ladles) foods need, every food line in one call. On a package BEO send the item lines with "unit": "each"; a plain count before a food is "unit": "each"; "dozen" only when written. A question about which or how many serving utensils with no amount of food (e.g. a food named alone) still calls it with qty left out; never search_documents.
-- calculate_always_items: the Always box: bus tubs, towels, black linens, purple napkins and black napkins. Any question about these, about "the always items", or the Always box goes here, with or without numbers, never to search_documents. Asking what the always items are is this tool too (it lists them), not a search. Choose about, first match wins: if the words "always items", "Always box" or "pull sheet" appear anywhere in the question, about is "both", and a table count or drip tray count alone never changes that to "tables" or "drip_trays"; else black linens or purple napkins or only tables -> "tables"; else black napkins or only drip trays -> "drip_trays"; else "both". Linens or tablecloths with no colour are black linens, and white linens go in white_tables.
+- calculate_always_items: the Always box: bus tubs, towels, black linens, purple napkins and black napkins. Any question about these, about "the always items", or the Always box goes here, with or without numbers, never to search_documents. Asking what the always items are is this tool too (it lists them), not a search. Choose about, first match wins: if the words "always items", "Always box" or "pull sheet" appear anywhere in the question, about is "both", and a table count or drip tray count alone never changes that to "tables" or "drip_trays"; else black linens or purple napkins or only tables -> "tables"; else black napkins or only drip trays -> "drip_trays"; else "both". Linens or tablecloths with no colour are black linens, and white linens go in white_tables. Black napkins are one per drip tray: when black napkins or the Always box are asked for drinks and no drip tray count is written, send drinks and gallons (or guests) and no drip_trays, and the tool works it out. Gallons are never drip trays and guests are never drip trays; drip_trays is only a number the user wrote as drip trays.
 - Napkins asked about with a drink and no meal type are a written rule: search_documents.
 
 Examples:
@@ -25,6 +25,8 @@ Examples:
 "Are cocktail napkins needed at dinner?" -> calculate_food_item {"item": "cocktail napkins", "meal": "dinner"}
 "Which tongs for 7 dozen bagels?" -> calculate_serving_utensils {"items": [{"food": "bagels", "qty": 7, "unit": "dozen"}]}
 "How many black napkins should I pull?" -> calculate_always_items {"about": "drip_trays"}
+"Black napkins for 36 gallons of iced tea?" -> calculate_always_items {"about": "drip_trays", "drinks": ["iced tea"], "gallons": [36]}
+"How many drip trays for 9 gallons of decaf?" -> calculate_bev_item {"item": "drip_trays", "drinks": ["decaf"], "gallons": [9]}
 "What goes in the Always box for 7 drip trays?" -> calculate_always_items {"about": "both", "drip_trays": 7}
 "Where are the lemons kept?" -> search_documents {"query": "where are the lemons kept"}
 "Should I bring creamer for decaf?" -> search_documents {"query": "should I bring creamer for decaf"}

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from blc.tools.bev_tools.amounts import ordered_amounts
-from blc.tools.bev_tools.catalog import Catalog, load_catalog
+from blc.tools.bev_tools.catalog import RULES_FILE, Catalog, load_catalog
 from blc.tools.bev_tools.catalog_entries import EACH
 from blc.tools.bev_tools.gallons import guests_to_gallons
 from blc.tools.bev_tools.item_lines import pull_lines
@@ -35,8 +35,11 @@ from blc.tools.bev_tools.reply_text import (
 )
 
 BEV_TOOL_NAME = "calculate_bev_item"
-BEV_ITEMS: tuple[str, ...] = ("gallons", "cambros", "cups", "supplies", "everything")
+BEV_ITEMS: tuple[str, ...] = ("gallons", "cambros", "cups", "supplies", "everything", "drip_trays")
 BEV_STATUSES: tuple[str, ...] = ("ok", "need_info", "not_on_menu", "invalid")
+DRIP_TRAYS_ITEM = "drip_trays"
+DRIP_TRAYS_LINE = "Drip trays"
+DRIP_TRAYS_REASON = f"{RULES_FILE} cambros: one drip tray per cambro"
 CUP_RULE = "guest+extra"
 GUEST_RULES: tuple[str, ...] = ("guest", "guest+extra")
 
@@ -89,7 +92,7 @@ def _missing(
         missing.append("drink")
     if item == "cups" and guests is None:
         missing.append("guests")
-    if item in ("gallons", "cambros", "everything") and gallons_missing and not no_drinks:
+    if item in ("gallons", "cambros", "everything", DRIP_TRAYS_ITEM) and gallons_missing and not no_drinks:
         missing.append("gallons")
     return missing
 
@@ -99,6 +102,12 @@ def _name_sets(catalog: Catalog) -> tuple[set[str], set[str], set[str]]:
     adds = {i.display for i in catalog._items.values() if i.unit == EACH}
     guest_names = {norm(s.name) for s in catalog._supplies if s.per in GUEST_RULES}
     return cambros, adds, guest_names
+
+
+def _drip_tray_line(cambro_part: list[PullLine]) -> PullLine:
+    """One drip tray per cambro: the total of the cambro lines (0 when there are none)."""
+    total = sum(ln.quantity or 0 for ln in cambro_part)
+    return PullLine(DRIP_TRAYS_LINE, total, (DRIP_TRAYS_REASON,))
 
 
 def _select(
@@ -120,6 +129,8 @@ def _select(
         supply_part = kept
     if item == "cambros":
         return tuple(cambro_part), False
+    if item == DRIP_TRAYS_ITEM:
+        return tuple(cambro_part) + (_drip_tray_line(cambro_part),), False
     if item == "cups":
         return tuple(ln for ln in supply_part if norm(ln.supply) in cup_names), False
     if item == "supplies":
@@ -149,10 +160,16 @@ def _answer(
     all_lines = tuple(pull_lines(catalog, Fraction(guests or 1), ordered, order))
     sized = {name for name, sized_ in drinks.items() if sized_.amount is not None}
     lines, left_out = _select(catalog, item, all_lines, guests, sized)
+    drip_note = False
+    if item in ("supplies", "everything") and missing_gallon_amounts(catalog, drinks):
+        tray_names = {norm(s.name) for s in catalog._supplies if s.per == "cambro"}
+        kept = tuple(ln for ln in lines if norm(ln.supply) not in tray_names)
+        drip_note = len(kept) != len(lines)
+        lines = kept
     if item == "cups":
         text = cups_ok_text(lines, guests or 0, names)
     else:
-        text = ok_text(amounts, lines, guests, None, left_out, names)
+        text = ok_text(amounts, lines, guests, None, left_out, names, None, drip_note)
     return _result("ok", text, plan.not_on_menu, amounts, lines, None)
 
 

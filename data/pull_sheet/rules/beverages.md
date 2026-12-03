@@ -47,6 +47,8 @@ Bring hot cups when any hot drink is ordered: coffee, decaf, hot water (tea), br
 - Example: 150 guests need 250 cups.
 
 ## Other supplies
+- Drip trays: bring 1 for every cambro, of any size, across all drinks. Example: 7 gallons of coffee (one 5 gal and one 2 gal cambro) and 3 gallons of lemonade (one 5 gal cambro) need 3 drip trays.
+- Trash bucket: bring it (no count) on every beverage order.
 - Cocktail napkins: bring them (no count) when any beverage is ordered.
 - Creamer: bring it (no count) when coffee or decaf is ordered.
 - Stir sticks: bring 1 per event when coffee, decaf or hot water (tea) is ordered.
@@ -54,12 +56,15 @@ Bring hot cups when any hot drink is ordered: coffee, decaf, hot water (tea), br
 - Lemon tongs: bring 1 per event when hot water (tea) is ordered.
 - Lemons: bring them (no count) when hot water (tea) or iced tea is ordered.
 - Tea packets: bring 1 per event when hot water (tea) is ordered.
+- Honey packs: bring 1 per event when hot water (tea) is ordered.
 
 Pull once, don't add up: if several drinks need the same supply, bring it once. Example: coffee and hot water both need sugar, so bring 1 sugar, not 2.
 
 ## Example pull sheet
 BEO: Guest Count 70, with the line "Coffee, decaf, tea, iced water & juice" for 70 guests. That is 3 gallons each of coffee, decaf, hot water, iced water and orange juice. The pull sheet is:
 - 5 gal cambro: 5 (one per drink)
+- Drip trays: 5 (one per cambro)
+- Trash bucket: bring
 - hot-cups: 120
 - cold-cups: 120
 - Cocktail napkins: bring
@@ -69,3 +74,4 @@ BEO: Guest Count 70, with the line "Coffee, decaf, tea, iced water & juice" for 
 - Lemon tongs: 1
 - Lemons: bring
 - Tea packets: 1
+- Honey packs: 1

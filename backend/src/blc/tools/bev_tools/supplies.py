@@ -7,6 +7,7 @@ from fractions import Fraction
 from typing import Any
 
 from blc.tools.bev_tools.catalog import RULES_FILE, Catalog
+from blc.tools.bev_tools.cambros import cambro_count
 from blc.tools.bev_tools.catalog_entries import Supply
 from blc.tools.bev_tools.names import norm
 from blc.tools.bev_tools.pull_line import PullLine
@@ -37,6 +38,8 @@ def _contribution(
         return qty * guests + extra_for(catalog, guests)
     if rule.per == "item":
         return qty * len(matching)
+    if rule.per == "cambro":
+        return qty * sum(cambro_count(catalog, ordered[n], n) for n in matching)
     return sum((qty * math.ceil(ordered[n]) for n in matching), Fraction(0))
 
 
@@ -60,8 +63,10 @@ def supply_lines(
         value: Fraction | None = None
         if not rule.tick:
             value = _contribution(catalog, rule, guests, ordered, matching)
+            if rule.per == "cambro" and value == 0:
+                continue
         reason = f"{RULES_FILE} supplies[{rule.index}]"
-        if rule.per in ("item", "unit"):
+        if rule.per in ("item", "unit", "cambro"):
             reason += ": " + ", ".join(matching)
         if value is not None:
             group["values"].append(value)
