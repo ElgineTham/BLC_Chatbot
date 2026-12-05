@@ -1,0 +1,92 @@
+{
+  "photos": [
+    "IMG_1517.jpg",
+    "IMG_1518.jpg"
+  ],
+  "expected": {
+    "guest_count": 100,
+    "event_type": "Cold Lunch",
+    "tables": 4,
+    "contract": "00013917",
+    "event_date": "2026-11-17",
+    "start_time": "11:30 am",
+    "location": "Husky Union Building, HUB 334",
+    "lines": [
+      {
+        "description": "*Allergen present: Vegan, Gluten Free, Dairy-free, Celiac, Peanuts, Shellfish, Barley. NO Fish, NO Pork.",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Specialty sandwich",
+        "qty": 10,
+        "unit": "Each"
+      },
+      {
+        "description": "Individual gluten free/vegan cookie",
+        "qty": 10,
+        "unit": "Each"
+      },
+      {
+        "description": "~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Medium market fresh fruit tray: cantaloupe, grapes, honeydew, pineapple, seedless watermelon, and a variety of seasonally available selections",
+        "qty": 1,
+        "unit": "Each"
+      },
+      {
+        "description": "Large market fresh fruit tray: cantaloupe, grapes, honeydew, pineapple, seedless watermelon, and a variety of seasonally available selections",
+        "qty": 1,
+        "unit": "Each"
+      },
+      {
+        "description": "Classic deli sandwiches prepared on sliced deli whole wheat, sourdough, and rye breads with lettuce, tomato, cheese, Dijon mustard and mayonnaise on the side. Our selection includes turkey, roast beef, ham, and vegetarian.",
+        "qty": 50,
+        "unit": "Each"
+      },
+      {
+        "description": "Husky wrap platter: a selection of sandwich wraps with leaf lettuce, tomato, and appropriate spread on spinach, tomato, and garlic herb tortillas. Our selection includes turkey, roast beef, ham, and vegetarian.",
+        "qty": 50,
+        "unit": "Each"
+      },
+      {
+        "description": "Quinoa-chickpea tabbouleh salad with cucumber, tomato, red onion, parsley, lemon juice, and olive oil on a bed of romaine lettuce. (VG,GF) 15-20 entrée-sized or 30-40 side portions",
+        "qty": 3,
+        "unit": "Each"
+      },
+      {
+        "description": "~Desserts~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Chocolate brownies (petite)",
+        "qty": 4,
+        "unit": "Dozen"
+      },
+      {
+        "description": "House baked cookie assortment",
+        "qty": 5,
+        "unit": "Dozen"
+      },
+      {
+        "description": "~Beverages~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Iced tea with lemon wedges",
+        "qty": 5,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Iced water",
+        "qty": 4,
+        "unit": "Gallon"
+      }
+    ]
+  }
+}

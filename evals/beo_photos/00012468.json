@@ -1,0 +1,77 @@
+{
+  "photos": [
+    "IMG_1527.jpg",
+    "IMG_1528.jpg"
+  ],
+  "expected": {
+    "guest_count": 100,
+    "event_type": "AM Break",
+    "tables": 3,
+    "contract": "00012468",
+    "event_date": "2026-11-19",
+    "start_time": "9:45 am",
+    "location": "UW Tower, UW Tower 4th Floor Mezzanine",
+    "lines": [
+      {
+        "description": "*Allergen present: (3) gluten, (1) hazelnuts & pinenuts, (1) cilantro, (2) vegan pref.",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Vegan Yogurt - coconut vanilla",
+        "qty": 17,
+        "unit": "Each"
+      },
+      {
+        "description": "Creamy 100% natural Greek-style yogurt with nutty granola, fresh berries, and honey on the side",
+        "qty": 68,
+        "unit": "Each"
+      },
+      {
+        "description": "Gluten free vegan pastry",
+        "qty": 8,
+        "unit": "Each"
+      },
+      {
+        "description": "Breakfast muffins",
+        "qty": 5,
+        "unit": "Dozen"
+      },
+      {
+        "description": "Trail mix",
+        "qty": 60,
+        "unit": "Bags"
+      },
+      {
+        "description": "White cheddar popcorn (bags)",
+        "qty": 5,
+        "unit": "Dozen"
+      },
+      {
+        "description": "~Beverages~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Fresh-brewed coffee",
+        "qty": 4,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Fresh-brewed decaffeinated coffee",
+        "qty": 1,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Hot water with an assortment of black, green, and herbal tea bags",
+        "qty": 2,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Iced water",
+        "qty": 3,
+        "unit": "Gallon"
+      }
+    ]
+  }
+}

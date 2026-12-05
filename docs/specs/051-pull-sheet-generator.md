@@ -1,6 +1,7 @@
 # Spec 051: Pull sheet generator (structured BEO → pull sheet)
 
-- **Status:** approved
+- **Status:** done
+- **Closed** (2026-12-02): every AC met. The 210 tests in `backend/tests/sheet_generator/` passed, and so did the full unit suite (4007 passed, 3 skipped, 0 failed). The planner checked the manual ACs: AC-11 (only the new package, entry point and tests; modules split by job; no copied rules) and AC-13 (the CLI catches `RuleFileError`, `FoodRulesError` and `ServRulesError`; the always tool reads no rules file). The first test audit failed (a napkin-count test bug and an untestable AC-9 branch) and led to Revision 1.
 - **Date:** 2026-12-01
 - **Revised** (2026-12-02): Revision 1 after the test audit. AC-9 is split: the rules-file branch is now AC-13 *(manual)*. New row GEN-17 (a drink in Each). §3.1 notes that `BeoOrder` fields built directly are used as given. §4.2 rule 1 units are case-insensitive; GEN-13 states the napkin count is compared with forks.
 

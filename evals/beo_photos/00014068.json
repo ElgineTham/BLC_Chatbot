@@ -1,0 +1,77 @@
+{
+  "photos": [
+    "IMG_1512.jpg",
+    "IMG_1513.jpg"
+  ],
+  "expected": {
+    "guest_count": 70,
+    "event_type": "Hot Breakfast",
+    "tables": 5,
+    "contract": "00014068",
+    "event_date": "2026-11-17",
+    "start_time": "6:15 am",
+    "location": "Health Sciences Building BB-1136",
+    "lines": [
+      {
+        "description": "Organic, cage-free eggs scrambled with cheddar cheese",
+        "qty": 70,
+        "unit": "Each"
+      },
+      {
+        "description": "Chicken-apple sausage links",
+        "qty": 70,
+        "unit": "Each"
+      },
+      {
+        "description": "Roasted breakfast potatoes",
+        "qty": 70,
+        "unit": "Each"
+      },
+      {
+        "description": "Breakfast muffins",
+        "qty": 6,
+        "unit": "Dozen"
+      },
+      {
+        "description": "~Additional Items~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Cascade Breakfast",
+        "qty": 70,
+        "unit": "Packages"
+      },
+      {
+        "description": "Butter croissants served with raspberry preserves",
+        "qty": 70,
+        "unit": null
+      },
+      {
+        "description": "Freshly cut fruit platter",
+        "qty": 70,
+        "unit": null
+      },
+      {
+        "description": "Creamy Greek yogurt w/ honey and granola",
+        "qty": 70,
+        "unit": null
+      },
+      {
+        "description": "~Beverages~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Coffee, decaf, tea, iced water & juice",
+        "qty": 70,
+        "unit": null
+      },
+      {
+        "description": "Orange juice",
+        "qty": 70,
+        "unit": null
+      }
+    ]
+  }
+}

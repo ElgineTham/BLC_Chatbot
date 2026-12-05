@@ -1,0 +1,82 @@
+{
+  "photos": [
+    "IMG_1522.jpg",
+    "IMG_1523.jpg"
+  ],
+  "expected": {
+    "guest_count": 55,
+    "event_type": "AM Break",
+    "tables": 3,
+    "contract": "00012457",
+    "event_date": "2026-11-18",
+    "start_time": "9:00 am",
+    "location": "UW Tower, UW Tower 4th Floor Mezzanine",
+    "lines": [
+      {
+        "description": "*Allergen present: (3) gluten, (1) hazelnuts & pinenuts, (1) cilantro, (2) vegan pref.",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Whole fresh fruit",
+        "qty": 3,
+        "unit": "Dozen"
+      },
+      {
+        "description": "Assorted flavored Greek yogurts",
+        "qty": 38,
+        "unit": "Each"
+      },
+      {
+        "description": "~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Gluten free vegan pastry",
+        "qty": 8,
+        "unit": "Each"
+      },
+      {
+        "description": "Fruit danish assortment",
+        "qty": 2,
+        "unit": "Dozen"
+      },
+      {
+        "description": "Assorted bagels with cream cheese",
+        "qty": 2,
+        "unit": "Dozen"
+      },
+      {
+        "description": "Plant-based herb cream cheese",
+        "qty": 1,
+        "unit": "Each"
+      },
+      {
+        "description": "~Beverages~",
+        "qty": 0,
+        "unit": null
+      },
+      {
+        "description": "Fresh-brewed coffee",
+        "qty": 3,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Fresh-brewed decaffeinated coffee",
+        "qty": 1,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Hot water with an assortment of black, green, and herbal tea bags",
+        "qty": 1,
+        "unit": "Gallon"
+      },
+      {
+        "description": "Iced water",
+        "qty": 3,
+        "unit": "Gallon"
+      }
+    ]
+  }
+}
