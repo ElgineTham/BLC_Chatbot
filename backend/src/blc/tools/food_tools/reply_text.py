@@ -23,7 +23,7 @@ def need_info_text(item: str, meals: tuple[str, ...]) -> str:
     return f"Which meal is it (one of {', '.join(meals)})?"
 
 
-def invalid_text(problem: str, show_items: bool) -> str:
+def invalid_text(problem: str, show_items: bool, meals: tuple[str, ...] = ()) -> str:
     text = (
         f"invalid: {problem}. Expected format: "
         '{"item": <item>, "guests": <whole number, for count items>, '
@@ -32,4 +32,6 @@ def invalid_text(problem: str, show_items: bool) -> str:
     )
     if show_items:
         text += f" The item must be one of: {', '.join(FOOD_ITEMS)}."
+    if meals:
+        text += f" The meal must be one of: {', '.join(meals)}."
     return text

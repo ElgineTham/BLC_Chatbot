@@ -11,7 +11,7 @@ from blc.tools.food_tools.result import FOOD_TOOL_NAME
 PLANNER_FOOD_DESCRIPTION = (
     "Works out exactly how many spoons, forks, knives, small plates or large plates to bring "
     "for a guest count the user gave, and whether an event needs cocktail napkins or dinner "
-    "napkins for a meal type (breakfast, reception, lunch or dinner). Do not use it for cups, "
+    "napkins for a meal type (breakfast, reception, lunch, dinner, am break, pm break or boxed meal). Do not use it for cups, "
     "gallons, cambros or napkins asked about with a drink. Don't invent a guest count. "
     "Example calls: "
     '{"item": "spoons", "guests": 110} '
@@ -26,7 +26,7 @@ PLANNER_FOOD_GUESTS_DESCRIPTION = (
     "when no guest count was given in the question or the chat history."
 )
 PLANNER_FOOD_MEAL_DESCRIPTION = (
-    "The meal type: breakfast, reception, lunch or dinner. For the napkin items only."
+    "The meal type: breakfast, reception, lunch, dinner, am break, pm break or boxed meal. For the napkin items only."
 )
 
 

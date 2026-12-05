@@ -23,13 +23,13 @@ for _p in (SRC, SCRIPTS):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-KEY_ORDER = ["guest_count", "event_type", "tables", "contract", "event_date", "start_time", "location", "lines"]
+KEY_ORDER = ["guest_count", "event_type", "tables", "linen", "contract", "event_date", "start_time", "location", "lines"]
 LINE_KEY_ORDER = ["description", "qty", "unit"]
 PKG = "Coffee, decaf, tea, iced water & juice"
 
 # Appendix A.1 (spec 051 Appendix A with start_time "6:15 am"), in the section 4.2 key order.
 EXPECTED_1512 = {
-    "guest_count": 70, "event_type": "Hot Breakfast", "tables": 5, "contract": "00014068",
+    "guest_count": 70, "event_type": "Hot Breakfast", "tables": 5, "linen": None, "contract": "00014068",
     "event_date": "2026-11-17", "start_time": "6:15 am", "location": "Health Sciences Building BB-1136",
     "lines": [
         {"description": "Organic, cage-free eggs scrambled with cheddar cheese", "qty": 70, "unit": "Each"},

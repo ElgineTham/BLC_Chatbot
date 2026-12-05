@@ -6,7 +6,7 @@ import copy
 from blc.beo_vision import BeoDraft
 from blc.sheet_generator import read_beo
 
-KEYS = ["guest_count", "event_type", "tables", "contract", "event_date", "start_time", "location", "lines"]
+KEYS = ["guest_count", "event_type", "tables", "linen", "contract", "event_date", "start_time", "location", "lines"]
 
 
 def record(**over):

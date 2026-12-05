@@ -9,14 +9,14 @@ FOOD_ITEMS_BOX = BOX_NAMES[1]
 COUNT_ITEMS: tuple[str, ...] = ("spoons", "forks", "knives", "small plates", "large plates")
 NAPKIN_ITEMS: tuple[str, ...] = tuple(item for item in FOOD_ITEMS if item.endswith("napkins"))
 FORKS = "forks"
-MEAL_WORDS: tuple[str, ...] = ("breakfast", "lunch", "dinner", "reception")
 NO_MEAL_NOTE = "Napkins need the meal type."
 
 
-def meal_of(event_type: str | None) -> str | None:
-    """The first meal word the event type contains, in MEAL_WORDS order."""
+def meal_of(event_type: str | None, rules: FoodRules) -> str | None:
+    """The rules' meal name appearing earliest in the event type; the longer name wins a tie."""
     text = (event_type or "").casefold()
-    return next((word for word in MEAL_WORDS if word in text), None)
+    found = [(text.find(meal), -len(meal), meal) for meal in rules.meals() if meal in text]
+    return min(found)[2] if found else None
 
 
 def _napkin_kind(meal: str, rules: FoodRules) -> str | None:
@@ -32,7 +32,7 @@ def food_items_box(guest_count: int, event_type: str | None, rules: FoodRules) -
         for item in COUNT_ITEMS
     ]
     forks = next(line.qty for line in lines if line.item == FORKS)
-    meal = meal_of(event_type)
+    meal = meal_of(event_type, rules)
     kind = None if meal is None else _napkin_kind(meal, rules)
     if kind is None:
         return SheetBox(FOOD_ITEMS_BOX, tuple(lines), (NO_MEAL_NOTE,))

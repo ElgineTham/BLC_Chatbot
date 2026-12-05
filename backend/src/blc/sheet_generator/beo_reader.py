@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping
 from fractions import Fraction
 
-from blc.sheet_generator.beo_order import BeoLine, BeoOrder
+from blc.sheet_generator.beo_order import LINEN_COLOURS, BeoLine, BeoOrder
 
 HEADER_FIELDS: tuple[str, ...] = ("event_type", "contract", "event_date", "start_time", "location")
 
@@ -45,6 +45,20 @@ def _optional_text(raw: Mapping[str, object], field: str, label: str | None = No
     if not isinstance(value, str):
         raise BeoFormatError(f"{label or field}: must be text or null")
     return value.strip() or None
+
+
+def _linen(raw: Mapping[str, object]) -> str | None:
+    value = raw.get("linen")
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise BeoFormatError("linen: must be text or null")
+    colour = value.strip().lower()
+    if not colour:
+        return None
+    if colour not in LINEN_COLOURS:
+        raise BeoFormatError(f"linen: must be one of {', '.join(LINEN_COLOURS)}")
+    return colour
 
 
 def _line(raw: object, index: int) -> BeoLine | None:
@@ -86,5 +100,5 @@ def read_beo(data: str | Mapping[str, object]) -> BeoOrder:
     tables_value = None if tables is None else _whole(tables, "tables", 0)
     header = {field: _optional_text(raw, field) for field in HEADER_FIELDS}
     return BeoOrder(
-        guest_count, tuple(line for line in lines if line is not None), tables=tables_value, **header
+        guest_count, tuple(line for line in lines if line is not None), tables=tables_value, linen=_linen(raw), **header
     )

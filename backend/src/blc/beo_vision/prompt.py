@@ -15,10 +15,15 @@ Fill in:
 - event_date: the event date as YYYY-MM-DD.
 - start_time: the start time as printed (e.g. "9:30 am").
 - location: "<Building>, <Room>".
-- tables: the number of tables in the Special Instructions ("(3)-6ft tables" means 3).
+- tables: the number of tables in the Special Instructions ("(3)-6ft tables" means 3). The \
+Special Instructions may be at the top of the back page, so look at every page.
 - lines: EVERY row of the Menu Selections table, in order, including rows on a later page \
 (the table may continue onto the next page). Each row has description, qty and unit. \
-Section rows such as "~Beverages~" or "~" keep their text; leave their qty null if it is blank.
+Section rows such as "~Beverages~" or "~" keep their text; leave their qty null if it is blank. \
+unit is exactly what is printed in the Unit cell; when the Unit cell is blank, unit is null \
+(never assume "Each").
+- linen: "white" or "black" only when the Special Instructions name a colour for the table linen \
+(e.g. "complimentary white linen" means "white"); otherwise null.
 
 Faint text showing through from the next sheet is not part of the page: ignore it.
 Never guess. If a value is unclear or unreadable, use null for it. A wrong number is much worse \
@@ -53,10 +58,11 @@ BEO_TOOL: dict[str, object] = {
                     "required": ["description", "qty", "unit"],
                 },
             },
+            "linen": _NULLABLE_TEXT,
         },
         "required": [
             "guest_count", "event_type", "tables", "contract",
-            "event_date", "start_time", "location", "lines",
+            "event_date", "start_time", "location", "lines", "linen",
         ],
     },
 }

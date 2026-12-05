@@ -43,6 +43,8 @@ def differences(model_data, expected_data):
         diffs.append(f"guest_count: {got.guest_count} != {want.guest_count}")
     if got.tables != want.tables:
         diffs.append(f"tables: {got.tables} != {want.tables}")
+    if (got.linen or "black") != (want.linen or "black"):
+        diffs.append(f"linen: {got.linen!r} != {want.linen!r}")
     if (got.event_type or "").casefold() != (want.event_type or "").casefold():
         diffs.append(f"event_type: {got.event_type!r} != {want.event_type!r}")
     if len(got.lines) != len(want.lines):

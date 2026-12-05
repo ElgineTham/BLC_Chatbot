@@ -74,6 +74,7 @@ def check_meal(value: object, meals: tuple[str, ...]) -> str | None:
     if text is None or not text.strip():
         return None
     key = meal_key(text)
-    if key not in meals:
-        raise BadValue(f'unknown "meal" {text!r}')
-    return key
+    for candidate in (key, key[:-1] if key.endswith("s") else key):
+        if candidate in meals:
+            return candidate
+    raise BadValue(f'unknown "meal" {text!r}')

@@ -48,5 +48,5 @@ def calculate_food_item(
             if canonical is not None:
                 return _napkin_result(name, canonical, rules)
     except BadValue as error:
-        return FoodResult("invalid", invalid_text(str(error), show_items=False), item=name)
+        return FoodResult("invalid", invalid_text(str(error), show_items=False, meals=rules.meals()), item=name)
     return FoodResult("need_info", need_info_text(name, rules.meals()), item=name)

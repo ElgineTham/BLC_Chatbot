@@ -6,7 +6,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 KEY_ORDER: tuple[str, ...] = (
-    "guest_count", "event_type", "tables", "contract", "event_date", "start_time", "location",
+    "guest_count", "event_type", "tables", "linen", "contract", "event_date", "start_time",
+    "location",
 )
 LINE_KEYS: tuple[str, ...] = ("description", "qty", "unit")
 
@@ -21,6 +22,11 @@ def _number(value: object) -> object:
     if isinstance(value, float) and value.is_integer():
         return int(value)
     return value
+
+
+def _linen(value: object) -> str | None:
+    colour = value.strip().lower() if isinstance(value, str) else None
+    return colour if colour in ("black", "white") else None
 
 
 def _is_section(description: object) -> bool:
@@ -46,6 +52,7 @@ def build_draft(args: Mapping[str, object]) -> BeoDraft:
     data: dict[str, object] = {key: args.get(key) for key in KEY_ORDER}
     data["guest_count"] = _number(data["guest_count"])
     data["tables"] = _number(data["tables"])
+    data["linen"] = _linen(data["linen"])
     raw_lines = args.get("lines")
     lines = [_line(item) for item in raw_lines] if isinstance(raw_lines, list) else []
     data["lines"] = lines

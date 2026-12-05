@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
 
+LINEN_COLOURS: tuple[str, ...] = ("black", "white")
+
 
 @dataclass(frozen=True)
 class BeoLine:
@@ -23,3 +25,4 @@ class BeoOrder:
     event_date: str | None = None
     start_time: str | None = None
     location: str | None = None
+    linen: str | None = None            # one of LINEN_COLOURS; None means black

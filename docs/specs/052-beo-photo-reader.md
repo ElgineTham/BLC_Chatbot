@@ -1,6 +1,7 @@
 # Spec 052: BEO photo reader (photos → BEO JSON)
 
-- **Status:** approved
+- **Status:** done
+- **Closed** (2026-12-04): every AC met. 103 unit tests and 2 eval tests passed; the full unit suite passed (4110 passed, 3 skipped, 0 failed). Real Haiku eval: 5 of 5 BEOs pass, 0 wrong numbers (run twice). AC-11 checked by the planner. The first test audit failed (no golden files, EVAL-2 pairing undefined) and led to Revision 1; the planner wrote `evals/beo_photos/` with the user's approval.
 - **Date:** 2026-12-04
 - **Revised** (2026-12-04): Revision 1 after the test audit. The planner wrote `evals/beo_photos/` from Appendix A (user's choice; agents may not write `evals/`). §4.3 gives the EVAL-2 line pairing. §4.2 covers missing line keys, a null `lines` and section rows with a number. §3.1 says how the CLI gets its model.
 
