@@ -16,18 +16,26 @@ from blc.web import (  # noqa: E402
     LOGO_URL,
     MANIFEST_URL,
     MAX_QUESTION_CHARS,
+    NO_PHOTO_SHEET_MESSAGE,
+    PHOTO_ERROR_MESSAGE,
+    PHOTO_SHEET_URL,
     Answerer,
     ChatTurn,
+    PhotoSheetMaker,
     build_answerer,
+    build_sheet_maker,
     create_app,
 )
+from blc.beo_vision import build_vision_model  # noqa: E402
+from blc.llm import MissingApiKeyError  # noqa: E402
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
 
 __all__ = [
     "ALLOWED_ROLES", "ERROR_MESSAGE", "LOGO_URL", "MANIFEST_URL", "MAX_QUESTION_CHARS",
-    "Answerer", "ChatTurn", "build_answerer", "create_app", "main",
+    "NO_PHOTO_SHEET_MESSAGE", "PHOTO_ERROR_MESSAGE", "PHOTO_SHEET_URL", "PhotoSheetMaker",
+    "Answerer", "ChatTurn", "build_answerer", "build_sheet_maker", "create_app", "main",
 ]
 
 
@@ -50,7 +58,11 @@ def main(argv: list[str] | None = None) -> int:
         drink_catalog = chat.load_catalog()
     except (chat.RuleFileError, OSError):
         drink_catalog = None
-    app = create_app(build_answerer(llm, store, drink_catalog))
+    try:
+        make_sheet = build_sheet_maker(build_vision_model())
+    except MissingApiKeyError:
+        make_sheet = None
+    app = create_app(build_answerer(llm, store, drink_catalog), make_sheet)
     uvicorn.run(app, host=args.host, port=args.port)
     return 0
 

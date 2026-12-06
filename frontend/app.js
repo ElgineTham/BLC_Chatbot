@@ -10,6 +10,18 @@ const formEl = document.getElementById("form");
 const inputEl = document.getElementById("input");
 const sendEl = document.getElementById("send");
 const inputLaurel = document.getElementById("laurel-input");
+const photoButton = document.getElementById("photo-button");
+const photoInput = document.getElementById("photo-input");
+const trayEl = document.getElementById("photo-tray");
+
+const PHOTO_URL = "/api/pull-sheet";
+const MAX_PHOTOS = 6;
+const MAX_SIDE = 2000;
+const JPEG_QUALITY = 0.85;
+const READING_TEXT = "Reading the BEO...";
+const TOO_MANY_NOTE = "Only the first 6 photos are kept.";
+let photos = [];
+let trayNote = "";
 
 let history = loadHistory();
 let busy = false;
@@ -89,6 +101,7 @@ function setBusy(value) {
   busy = value;
   inputEl.disabled = value;
   sendEl.disabled = value;
+  photoButton.disabled = value;
 }
 
 function showDots(bubble) {
@@ -182,6 +195,195 @@ async function readLines(body, onLine) {
   if (buffer.trim()) onLine(JSON.parse(buffer));
 }
 
+// ---- BEO photos (spec 055) ----
+
+function addPhotos(files) {
+  trayNote = "";
+  files.forEach((file) => {
+    if (photos.length >= MAX_PHOTOS) {
+      trayNote = TOO_MANY_NOTE;
+      return;
+    }
+    photos.push({ file, url: URL.createObjectURL(file) });
+  });
+  renderTray();
+}
+
+function removePhoto(item) {
+  photos = photos.filter((p) => p !== item);
+  URL.revokeObjectURL(item.url);
+  trayNote = "";
+  renderTray();
+}
+
+// The URLs stay alive: the sent message still shows these thumbnails.
+function clearPhotos() {
+  photos = [];
+  trayNote = "";
+  renderTray();
+}
+
+function renderTray() {
+  trayEl.textContent = "";
+  trayEl.hidden = !photos.length;
+  photos.forEach((item) => {
+    const box = document.createElement("div");
+    box.className = "thumb";
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = item.file.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "\u00d7";
+    remove.setAttribute("aria-label", "Remove " + item.file.name);
+    remove.addEventListener("click", () => { if (!busy) removePhoto(item); });
+    box.append(img, remove);
+    trayEl.appendChild(box);
+  });
+  if (trayNote && photos.length) {
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = trayNote;
+    trayEl.appendChild(note);
+  }
+}
+
+function loadImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("cannot open")); };
+    img.src = url;
+  });
+}
+
+// Redraw one photo as a JPEG, at most MAX_SIDE px on its long side.
+async function shrinkToJpeg(file) {
+  const img = await loadImage(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+  canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", JPEG_QUALITY));
+  if (!blob) throw new Error("cannot encode");
+  return blob;
+}
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+function jpegName(name) {
+  return name.replace(/\.[^.]*$/, "") + ".jpg";
+}
+
+async function encodePhotos(items) {
+  const out = [];
+  for (const item of items) {
+    let blob;
+    try {
+      blob = await shrinkToJpeg(item.file);
+    } catch (e) {
+      const err = new Error("open");
+      err.photoName = item.file.name;
+      throw err;
+    }
+    out.push({ name: jpegName(item.file.name), media_type: "image/jpeg", data: await blobToBase64(blob) });
+  }
+  return out;
+}
+
+function addThumbsRow(items) {
+  const user = addRow("user", "");
+  const wrap = document.createElement("div");
+  wrap.className = "thumbs";
+  items.forEach((item) => {
+    const img = document.createElement("img");
+    img.src = item.url;
+    img.alt = item.file.name;
+    wrap.appendChild(img);
+  });
+  user.bubble.appendChild(wrap);
+  scrollDown();
+  return user;
+}
+
+function showSheet(bot, reply) {
+  bot.row.classList.remove("thinking");
+  bot.bubble.textContent = "";
+  bot.bubble.classList.add("wide");
+  if (reply.needs_checking) {
+    const warn = document.createElement("p");
+    warn.className = "sheet-warning";
+    warn.textContent = "Please check this against the BEO before using it.";
+    bot.bubble.appendChild(warn);
+  }
+  const pre = document.createElement("pre");
+  pre.className = "sheet-text";
+  pre.textContent = reply.text;
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "copy-button";
+  copy.textContent = "Copy";
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(reply.text);
+      copy.textContent = "Copied";
+    } catch (e) {
+      copy.textContent = "Copy failed";
+    }
+    setTimeout(() => { copy.textContent = "Copy"; }, STATE_RESET_MS);
+  });
+  bot.bubble.append(pre, copy);
+}
+
+async function sendPhotos() {
+  if (busy || !photos.length) return;
+  setBusy(true);
+  const items = photos.slice();
+  addThumbsRow(items.map((p) => ({ file: p.file, url: p.url })));
+  const bot = addRow("bot thinking", READING_TEXT);
+  showDots(bot.bubble);
+  const faces = [bot.laurel, inputLaurel];
+  setState(faces, "thinking");
+  try {
+    let body;
+    try {
+      body = JSON.stringify({ photos: await encodePhotos(items) });
+    } catch (e) {
+      const which = e.photoName ? "I couldn't open " + e.photoName + ". " : "I couldn't open a photo. ";
+      fail(bot, faces, which + "Please try a JPEG.");
+      return;
+    }
+    const res = await fetch(PHOTO_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+    });
+    let reply = null;
+    try { reply = await res.json(); } catch (e) { /* not JSON */ }
+    if (!res.ok || !reply) {
+      fail(bot, faces, reply && reply.error ? reply.error : ERROR_TEXT);
+      return;
+    }
+    showSheet(bot, reply);
+    setState(faces, "happy", true);
+    clearPhotos();
+  } catch (e) {
+    fail(bot, faces, ERROR_TEXT);
+  } finally {
+    setBusy(false);
+    scrollDown();
+  }
+}
+
 function autoGrow() {
   inputEl.style.height = "auto";
   inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + "px";
@@ -203,14 +405,19 @@ function newChat() {
   setState([inputLaurel], "idle");
 }
 
+function submit() {
+  if (photos.length) sendPhotos();
+  else ask(inputEl.value);
+}
+
 formEl.addEventListener("submit", (e) => {
   e.preventDefault();
-  ask(inputEl.value);
+  submit();
 });
 inputEl.addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
     e.preventDefault();
-    ask(inputEl.value);
+    submit();
   }
 });
 inputEl.addEventListener("input", autoGrow);
@@ -218,6 +425,12 @@ document.querySelectorAll(".chip").forEach((chip) => {
   chip.addEventListener("click", () => ask(chip.textContent));
 });
 document.getElementById("new-chat").addEventListener("click", newChat);
+
+photoButton.addEventListener("click", () => { if (!busy) photoInput.click(); });
+photoInput.addEventListener("change", () => {
+  addPhotos(Array.from(photoInput.files || []));
+  photoInput.value = "";
+});
 
 document.querySelectorAll("svg.laurel").forEach(fillLaurel);
 renderSaved();

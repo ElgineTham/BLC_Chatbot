@@ -55,10 +55,15 @@
       </section>
     </main>
 
+    <div id="photo-tray" class="photo-tray" hidden></div>
     <form id="form" class="composer" autocomplete="off">
+      <input type="file" id="photo-input" accept="image/*" multiple hidden>
       <svg id="laurel-input" class="laurel small active" data-state="idle" viewBox="0 0 64 64" aria-hidden="true" focusable="false"></svg>
       <label for="input" class="sr-only">Your question</label>
       <textarea id="input" rows="1" placeholder="Ask Laurel..." maxlength="2000" enterkeyhint="send"></textarea>
+      <button id="photo-button" class="photo-button" type="button" aria-label="Add BEO photos">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" fill="currentColor"/></svg>
+      </button>
       <button id="send" type="submit" aria-label="Send question">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 11.5 21 3l-8.5 18-2-7.5z" fill="currentColor"/></svg>
       </button>

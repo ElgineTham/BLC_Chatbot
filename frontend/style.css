@@ -45,6 +45,20 @@ body { background: var(--paper); color: var(--ink); font-family: var(--sans); ov
 .composer textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; padding: 11px 14px; border: 1px solid var(--leaf); border-radius: 22px; font: inherit; font-size: 16px; background: #fff; color: var(--ink); }
 .composer textarea:focus { outline: 2px solid var(--leaf-soft); border-color: var(--leaf-deep); }
 .composer button { min-width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: var(--leaf-deep); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.composer .photo-button { background: transparent; color: var(--leaf-deep); border: 1px solid var(--leaf); border-radius: 50%; }
+.composer .photo-button:hover { background: var(--leaf-soft); }
+.photo-tray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 0; background: var(--paper); }
+.photo-tray[hidden] { display: none; }
+.photo-tray .note { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
+.thumb { position: relative; width: 56px; height: 56px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; border: 1px solid var(--leaf); }
+.thumb button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; min-width: 22px; min-height: 22px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; line-height: 1; cursor: pointer; padding: 0; }
+.bubble .thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.bubble .thumbs img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.sheet-warning { margin: 0 0 8px; font-size: .9rem; color: #8a3b2e; }
+.sheet-text { margin: 0; padding: 10px; background: var(--paper); border: 1px solid var(--leaf-soft); border-radius: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy-button { margin-top: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--leaf); background: transparent; color: var(--leaf-deep); border-radius: 18px; font: inherit; cursor: pointer; }
+.bubble.wide { max-width: 100%; }
 .composer button:disabled, .composer textarea:disabled { opacity: .5; cursor: not-allowed; }
 
 /* Laurel */
